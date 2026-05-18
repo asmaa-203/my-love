@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Secret Love</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(135deg,#000000,#120018,#1b0030);
+    overflow:hidden;
+    font-family:Arial;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    position:relative;
+}
+
+/* خلفية متحركة */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#ff008044 2px,transparent 3px);
+    animation:bgMove 20s linear infinite;
+    opacity:0.4;
+}
+
+@keyframes bgMove{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-200px,-200px);
+    }
+}
+
+/* شريط متحرك */
+
+.marquee{
+    position:absolute;
+    top:0;
+    width:100%;
+    background:#ff0080;
+    color:white;
+    padding:12px;
+    font-size:22px;
+    font-weight:bold;
+    white-space:nowrap;
+    overflow:hidden;
+    z-index:10;
+    box-shadow:0 0 15px #ff0080;
+}
+
+.marquee span{
+    display:inline-block;
+    padding-left:100%;
+    animation:moveText 15s linear infinite;
+}
+
+@keyframes moveText{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-100%);
+    }
+}
+
+/* القلوب */
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#ff4da6;
+    animation:float 10s linear infinite;
+    font-size:25px;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* البوكس الأساسي */
+
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(255,0,128,0.4);
+}
+
+
+@keyframes zoom{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.05);
+    }
+}
+
+h1{
+    margin-bottom:25px;
+    font-size:40px;
+    color:#ff66b3;
+    text-shadow:0 0 15px #ff0080;
+}
+
+p{
+    margin-bottom:20px;
+    font-size:20px;
+}
+
+/* الإدخال */
+
+input{
+    width:300px;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    background:#111;
+    color:white;
+    font-size:20px;
+    text-align:center;
+    transition:0.4s;
+    box-shadow:0 0 10px #ff0080;
+}
+
+input:focus{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #ff4da6;
+}
+
+/* الزر */
+
+button{
+    margin-top:20px;
+    padding:14px 40px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(45deg,#ff0080,#ff4da6);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:bold;
+    box-shadow:0 0 15px #ff0080;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px #ff4da6;
+}
+
+/* رسالة الحب */
+
+#love{
+    display:none;
+    margin-top:35px;
+    font-size:40px;
+    color:white;
+    animation:showLove 2s ease forwards;
+    text-shadow:0 0 25px red;
+}
+
+@keyframes showLove{
+
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* البوكسات الجانبية */
+
+.side-box{
+    position:absolute;
+    width:220px;
+    height:320px;
+    background:rgba(255,255,255,0.06);
+    border:2px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+    overflow:hidden;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 25px rgba(255,0,128,0.5);
+    animation:floatBox 4s ease-in-out infinite alternate;
+    z-index:2;
+}
+
+.side-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.left-box{
+    left:60px;
+}
+
+.right-box{
+    right:60px;
+    z-index:1;
+
+}
+
+@keyframes floatBox{
+
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(-15px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الشريط -->
+
+<div class="marquee">
+<span>
+    ❤ أسماء بتحب عامر أوي ❤ وعامر بيحب أسماء ❤ أبو ياقوت  ❤ أبو مسك
+</span>
+</div>
+
+<!-- القلوب -->
+
+<div class="hearts">
+
+<div class="heart" style="left:10%; animation-duration:8s;">❤</div>
+
+<div class="heart" style="left:20%; animation-duration:12s;">❤</div>
+
+<div class="heart" style="left:35%; animation-duration:10s;">❤</div>
+
+<div class="heart" style="left:50%; animation-duration:14s;">❤</div>
+
+<div class="heart" style="left:65%; animation-duration:9s;">❤</div>
+
+<div class="heart" style="left:80%; animation-duration:11s;">❤</div>
+
+<div class="heart" style="left:90%; animation-duration:13s;">❤</div>
+
+</div>
+
+<!-- البوكس الشمال -->
+
+<div class="side-box left-box">
+<img src="img/download - 2026-05-10T064622.401.jfif">
+</div>
+
+<!-- البوكس الأساسي -->
+
+<div class="container">
+
+
+<h1>خمن الأرقام عشان مقتلكش</h1>
+
+<p>
+خمن أجمل 7 أرقام في الدنيا كلها 🥺❤
+</p>
+
+<input type="password"
+id="pass"
+placeholder="Enter Password">
+
+<br>
+
+<button onclick="checkPass()">
+Enter
+</button>
+
+<div id="love">
+    ❤ انا بحبك اوي بجد 
+عمري  مزعلت منك  ديما  بحس  ان  انا  عايزة انسي اي  حاجه  تزعل  منك  
+كنت  في الأول  بتهرب منك حرفيا بهرب من نظرة عينك ليا 👀 لكن  حالا حرفيا عيونك احلي عيون  بتبص عليا  
+ربنا يخليك ليا ي عموره 
+ربنا يحقق كل ال نفسنا فيه ي رب  💗💗 و  عن  قريب  ان  شاء  الله  
+حقيقي انا يمكن شوفت  ناس كتير و ناس كتير كانت بتتمني ارد بس عليها بس نا قلبي متمناش غيرك انت يا ابو مسك و ياقوت 💕💕و بجد  بزعل  اوي  لما  حد  بيلمسك انت ليا  انا  فبجد محدش  يحط ايدة حتي  عليك بالغلط 
+انت ال تقدر تمنعهم ي عامر نفسي بجد متخليش حد يقرب منك عشان بغير عليك اوي 💞
+
+</div>
+
+</div>
+
+<!-- البوكس اليمين -->
+
+<div class="side-box right-box">
+<img src="img/download - 2026-05-10T064707.927.jfif">
+</div>
+
+<script>
+
+function checkPass(){
+
+    let pass =
+    document.getElementById("pass").value;
+
+    if(pass === "2562010"){
+
+        document.getElementById("love")
+        .style.display = "block";
+
+    }else{
+
+        alert("Wrong Password 💔");
+    }
+}
+
+</script>
+
+</body>
+</html>
